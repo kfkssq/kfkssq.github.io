@@ -70,12 +70,12 @@ test('homepage, thumbnails, originals and combat videos', async (t) => {
   await page.goto(base + '/works/tmode/')
   assert.match(
     await page.locator('#selected img').evaluate((el) => el.currentSrc),
-    /web249\/G001.webp/,
+    /web249\/T01.webp/,
   )
   await page.locator('#selected button').click()
   assert.match(
     await page.locator('#original248').getAttribute('href'),
-    /media\/G001.png/,
+    /media\/T01.png/,
   )
   await page.goto(base + '/')
   await page.waitForFunction(

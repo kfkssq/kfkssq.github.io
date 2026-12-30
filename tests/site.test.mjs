@@ -83,7 +83,8 @@ test('portfolio', async (t) => {
         await page.goto(base + path)
         await page.waitForTimeout(120)
         const current = await metrics()
-        if (old) assert.deepEqual(current, old)
+        // The approved 12-shot gallery supersedes the old overview dimensions.
+        if (old && i !== 1) assert.deepEqual(current, old)
         await page.screenshot({ path: 'reports/page' + w + '-' + i + '.png' })
         assert.equal(
           await page.evaluate(
@@ -110,9 +111,24 @@ test('portfolio', async (t) => {
             selector,
           )
         if (i === 1) {
+          const ids = 'T01 T04 T12 C001 C014 D007 B009 T08 rest3 D1 T06 T07'.split(' ')
+          assert.equal(await page.locator('[data-shot]').count(), ids.length)
+          assert.equal(await page.locator('.thumbs').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), w === 390 ? 4 : 6)
+          for (const [i,id] of ids.entries()) {
+            await click('[data-shot="'+i+'"]')
+            assert.equal(await page.locator('#selected button').getAttribute('data-src'), id)
+            await page.locator('#selected img').evaluate(im => im.decode())
+            if (i===3 || i===11) {
+              await click('.shotnote .film')
+              assert.equal(await page.locator('dialog video').count(),1)
+              await page.keyboard.press('Escape')
+            }
+          }
+          await click('.shotbar [data-step="1"]')
+          assert.equal(await page.locator('#selected button').getAttribute('data-src'), 'T01')
           await click('#selected button')
           await page.keyboard.press('ArrowRight')
-          assert.match(await page.locator('#counter248').innerText(), /2 \/ 7/)
+          assert.match(await page.locator('#counter248').innerText(), /2 \/ 12/)
           await page.keyboard.press('Escape')
         }
         if (i === 2) {

@@ -41,7 +41,8 @@ header nav a:not([aria-current]) {
   row-gap: 3px;
 }
 .C .thumbs {
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
 }
 #sim .mode249 {
   margin: 14px 0;
@@ -52,7 +53,8 @@ header nav a:not([aria-current]) {
 }
 @media (max-width: 760px) {
   .C .thumbs {
-    gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
   }
   .wrap243 th:first-child,
   .wrap243 td:first-child {

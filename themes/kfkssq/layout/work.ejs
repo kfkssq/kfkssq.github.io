@@ -4,4 +4,4 @@
 </nav><section id="<%=page.chapter.id%>"><%-page.markup%></section>
 <footer><a href="/">←　全部作品</a><a id="forward" href="<%=page.next.path%>"><%=page.next.name%>　→</a></footer>
 </div><dialog><div class="bar"><span></span><button aria-label="关闭">关闭　×</button></div><div id="viewer"></div></dialog>
-<script type="module" src="/bundle/<%=page.module%>.js"></script>
+<script type="module" src="/bundle/<%=page.module%>.js<%=page.module==="overview"?"?v=gallery12":""%>"></script>
