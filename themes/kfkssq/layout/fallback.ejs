@@ -1,0 +1,16 @@
+<script>
+document.addEventListener('error',function(event){
+ const el=event.target
+ if(!(el instanceof HTMLImageElement)||el.closest('#viewer')||el.dataset.recovered==='missing')return
+ const fallback=el.getAttribute('src')
+ if(!el.dataset.recovered && el.srcset && fallback){
+   el.dataset.recovered='original'
+   el.removeAttribute('srcset')
+   el.src=fallback
+   return
+ }
+ el.dataset.recovered='missing'
+ el.removeAttribute('srcset')
+ el.src='/missing.svg'
+},true)
+</script>

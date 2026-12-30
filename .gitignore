@@ -1,0 +1,11 @@
+node_modules/
+dist/
+db.json
+.cache/
+reports/
+*.log
+.env*
+.DS_Store
+
+
+/Writing.md

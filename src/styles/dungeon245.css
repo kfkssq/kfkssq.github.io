@@ -1,0 +1,63 @@
+#dungeon .cols > * {
+  min-width: 0;
+}
+#dungeon figure {
+  margin: 0;
+}
+#dungeon .optic figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+#dungeon .film {
+  margin-top: 14px;
+}
+#meters245 {
+  font-size: 14px;
+}
+#meters245 span {
+  float: right;
+}
+#meters245 .track245 {
+  height: 7px;
+  margin: 8px 0 18px;
+  background: var(--paper);
+}
+#meters245 i {
+  display: block;
+  height: 100%;
+  background: #87514b;
+}
+#meters245 .track245:nth-child(4) i {
+  background: #636978;
+}
+#dungeon #meters245 p {
+  min-height: 3.8em;
+  font-size: 15px;
+}
+#play245 button {
+  min-width: 5em;
+}
+#play245 button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#play245 button:nth-child(2) {
+  background: var(--ink);
+  color: var(--bg);
+}
+#dungeon .choices button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+@media (max-width: 480px) {
+  #dungeon .optic .choices {
+    row-gap: 8px;
+  }
+  #dungeon .chartbox .choices {
+    gap: 4px;
+  }
+}
+#dungeon .unit {
+  scroll-margin-top: calc(var(--pin) - 4px);
+}

@@ -1,0 +1,21 @@
+<div class="index"><span>作品</span><em>Works</em></div>
+<div class="entry">
+<a class="cover" href="/works/tmode/" aria-label="查看 TMODE 作品预览"><img id="frame" src="/optimized/hero-1600.webp" srcset="/optimized/hero-1600.webp 1600w, /optimized/hero-2560.webp 2560w" sizes="100vw" fetchpriority="high" alt=""/></a>
+<div class="copy">
+<div class="meta">俯视角动作 RPG</div>
+<h1><a href="/works/tmode/"><span>The Most</span> <span>Overrated</span> <span>Dungeon Ever</span></a></h1>
+<p>在战士与游侠之间切换，通过属性加点、装备搭配与技能变异，探索不同的战斗方式。</p>
+<a href="/works/tmode/" class="go">查看作品 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+</div></div>
+<script>
+const poster=document.querySelector('#frame')
+if(poster && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const video=document.createElement('video')
+ video.muted=true
+ video.loop=video.autoplay=video.playsInline=true
+ video.poster=poster.currentSrc || poster.src
+ video.src=(document.documentElement.dataset.videoOrigin||'')+'/assets/D2.mp4'
+ poster.replaceWith(video)
+ video.addEventListener('error',()=>video.replaceWith(poster),{once:true})
+}
+</script>

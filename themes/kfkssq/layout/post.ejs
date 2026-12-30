@@ -1,0 +1,3 @@
+<a class="back" href="/articles/">←　全部文章</a><section id="notes"><article>
+<h1><%=page.title%></h1><%-page.content%><p class="signature">—— <%=page.author||config.author%></p></article></section>
+<footer><a href="/articles/">←　全部文章</a><% if(page.link){ %><a href="<%=page.link%>"><%=page.link==='/works/tmode/'?'TMODE 作品概览':'相关作品'%>　→</a><% } %></footer>

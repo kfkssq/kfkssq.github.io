@@ -1,0 +1,171 @@
+#gear #spells244 button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+}
+#spells244 img {
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+#gear .cols > * {
+  min-width: 0;
+}
+#gear figure {
+  margin: 0;
+}
+#gear #rank244 {
+  flex: 1;
+}
+#gear .textcols {
+  align-items: start;
+}
+#gear .textcols h3 {
+  margin-top: 0;
+}
+#gear #comparison244 .textcols p {
+  min-height: 4em;
+}
+#gear .diagram244 {
+  aspect-ratio: 16/9;
+  background: var(--paper);
+  display: grid;
+  align-items: center;
+}
+#gear svg:not(.film svg) {
+  width: 100%;
+  display: block;
+}
+#gear .film svg {
+  width: 11px;
+}
+#gear #meter244 {
+  background: var(--paper);
+  padding: 24px 3%;
+  margin: 18px 0;
+}
+#gear #meter244 .cols {
+  margin: 0 0 14px;
+}
+#gear #meter244 p {
+  margin-bottom: 0;
+}
+#meter244 meter {
+  width: 100%;
+  height: 18px;
+  display: block;
+  margin-top: 6px;
+}
+#meter244 meter::-webkit-meter-bar {
+  background: #d9d8d3;
+  border: none;
+}
+#meter244 meter::-webkit-meter-optimum-value {
+  background: #244e77;
+}
+#gear #meter244 .cols > div + div meter::-webkit-meter-optimum-value {
+  background: #a25136;
+}
+#gear #designer244 {
+  border: 1px solid var(--line);
+  padding: 30px 3%;
+  margin: 42px 0;
+  scroll-margin-top: calc(65px + var(--pin));
+}
+#gear #pick244 > label {
+  margin-bottom: 14px;
+}
+#pick244 select {
+  width: 65%;
+}
+#gear #pickPower244 label {
+  justify-content: flex-start;
+}
+#gear #pick244 .choices {
+  margin: 6px 0 16px;
+}
+#gear #pickResult244 table {
+  white-space: normal;
+}
+#pickResult244 td:first-child,
+#pickResult244 td:nth-child(2) {
+  width: 17%;
+  min-width: 6em;
+}
+.stagebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.stagebar button {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#gear .legends span:first-child {
+  color: #244e77;
+}
+#gear .legends span:not(:first-child) {
+  color: #a25136;
+}
+#gear #stage244 {
+  background: var(--paper);
+  border: 0;
+}
+#gear .trace244 {
+  stroke-dasharray: 100;
+  animation: skill-trace var(--duration) linear var(--begin) both;
+}
+@keyframes skill-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+#gear .sword244 {
+  transform-origin: 280px 145px;
+  animation: skill-orbit 2.4s linear 1;
+}
+@keyframes skill-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gear .trace244,
+  #gear .sword244 {
+    animation: none;
+  }
+}
+@media (max-width: 800px) {
+  #gear .sysnav {
+    gap: 12px;
+  }
+  #gear .sysnav button {
+    font-size: 12px;
+  }
+  #gear #designer244 {
+    padding: 24px 0;
+    border-width: 1px 0;
+  }
+  #gear #pickResult244 td:first-child,
+  #gear #pickResult244 td:nth-child(2) {
+    min-width: 4.9em;
+  }
+  #gear #comparison244 .textcols p {
+    min-height: 0;
+  }
+  #gear #spells244 button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #spells244 img {
+    width: 26px;
+    height: 26px;
+  }
+}

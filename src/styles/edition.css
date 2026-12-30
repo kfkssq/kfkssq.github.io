@@ -1,0 +1,96 @@
+.thumbs {
+  grid-template-columns: repeat(6, 1fr);
+}
+@media (max-width: 760px) {
+  .thumbs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+#values .numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.leadcopy,
+article {
+  max-width: 42em;
+}
+article {
+  margin: auto;
+}
+article p {
+  font-size: 17px;
+  line-height: 2;
+  margin: 1.35em 0;
+}
+.study p,
+.leadcopy p,
+.pair p,
+.facts p {
+  margin: 15px 0;
+}
+small,
+#count {
+  font-size: 13px;
+  color: var(--secondary);
+}
+.library button {
+  align-self: start;
+  min-width: 0;
+}
+.library small {
+  display: block;
+  margin-top: 4px;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.filters select {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+}
+#count {
+  margin-left: auto;
+}
+#more {
+  display: block;
+  margin: 38px auto 0;
+  border-bottom: 1px solid;
+  padding: 5px;
+}
+.pic {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 760px) {
+  article p {
+    font-size: 16px;
+  }
+  .filters {
+    gap: 7px;
+  }
+  .study > div,
+  .study figure {
+    min-width: 0;
+  }
+  .caption,
+  .gallery {
+    min-width: 0;
+  }
+}
+
+#notes .reflection {
+  margin-top: 3.4em;
+}
+#notes .signature {
+  margin-top: 2.8em;
+  text-align: right;
+}

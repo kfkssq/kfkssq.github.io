@@ -1,0 +1,12 @@
+<script>
+(()=>{
+ const h=location.hash.slice(1)
+ const routes={overview:'',build:'attributes/',gear:'skills/',dungeon:'combat/',project:'project/',archive:'archive/'}
+ const chapter=/^(sys[0-5]|sim)$/.test(h)?'build':/^(skill[0-5]|designer244)$/.test(h)?'gear':/^combat[0-5]$/.test(h)?'dungeon':/^tech[0-4]$/.test(h)?'project':h
+ if(h==='notes')location.replace('/articles/my-first-game/')
+ else if(Object.hasOwn(routes,chapter)){
+  const target='/works/tmode/'+routes[chapter]+(h===chapter?'':'#'+h)
+  if(location.pathname+location.hash!==target)location.replace(target)
+ }
+})()
+</script>

@@ -1,0 +1,2 @@
+<section class="writing249"><h1>文章</h1>
+<% page.entries.forEach(p=>{ %><a href="<%=url_for(p.path)%>"><div><div class="eyebrow"><%=p.work||''%></div><h2><%=p.title%></h2></div><span>→</span></a><% }) %></section>

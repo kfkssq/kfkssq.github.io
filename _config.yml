@@ -1,0 +1,23 @@
+title: kfkssq
+author: kfkssq
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://kfkssq.github.io
+root: /
+permalink: articles/:title/
+theme: kfkssq
+public_dir: dist
+source_dir: source
+render_drafts: false
+future: false
+highlight:
+  enable: false
+prismjs:
+  enable: false
+syntax_highlighter: ""
+marked:
+  smartypants: false
+  breaks: false
+  prependRoot: false
+  postPath: false
+

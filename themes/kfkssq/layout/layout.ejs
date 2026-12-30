@@ -1,0 +1,28 @@
+<%
+const kind=page.kind||'post', home=kind==='home',work=kind==='work',post=kind==='post',reading=post||kind==='articles',missing=kind==='missing'
+const title=post?page.title+'（'+(page.author||config.author)+'）':page.title
+const description=page.description||(post?strip_html(page.content).trim().split('\n')[0].slice(0,140):missing?'找不到这个页面。':reading?'kfkssq 的文章，记录游戏创作与开发中的思考。':'kfkssq 的作品。查看 The Most Overrated Dungeon Ever 的游戏演示、角色构筑与项目资料。')
+const base=config.url.replace(/\/$/,'')
+const canonical=base+'/'+path.replace(/index\.html$/,'')
+const tmode=work||(post&&page.link==='/works/tmode/')
+const back=home?'#work':'/'
+%><!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="kfkssq"><title><%= title %></title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="<%= description %>">
+<meta name="robots" content="<%= publishing()&&!missing?'index,follow,max-image-preview:large':'noindex,follow' %>">
+<% if(!missing){ %><link rel="canonical" href="<%= canonical %>">
+<meta property="og:site_name" content="kfkssq"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="<%= post?'article':'website' %>">
+<meta property="og:title" content="<%= title %>"><meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical %>"><meta property="og:image" content="<%= base %>/share/<%= tmode?'tmode':'home' %>.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<%= tmode?'The Most Overrated Dungeon Ever 游戏画面':'kfkssq 作品首页封面' %>"><meta name="twitter:card" content="summary_large_image">
+<% } %><link rel="stylesheet" href="/bundle/<%= home?'home':work?'work':'reading' %>.css">
+<% if(home||work){ %><%- partial('legacy') %><% } %><%- partial('fallback') %>
+</head><body class="<%= home?'D':'C' %>"<%-home?' data-type="A"':''%>>
+<header><a class="author" aria-label="kfkssq 作品首页" href="<%=back%>">kfkssq</a>
+<nav><a href="<%=back%>"<%-reading?'':' aria-current="page"'%>>作品</a><a id="writing" href="/articles/"<%-reading?' aria-current="page"':home?' style="border:0;opacity:.68"':''%>>文章</a></nav></header>
+<% if(work&&page.chapter.id!=='overview'){ %><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0"><%=page.chapter.name%></h1><% } %>
+<main<%-home?' id="work"':''%>><%- body %></main></body></html>
